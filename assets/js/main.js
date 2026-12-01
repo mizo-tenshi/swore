@@ -1,18 +1,3 @@
-/* ── Craft photo background slideshow ── */
-(function () {
-  const slides = document.querySelectorAll('.craft-slide');
-  if (!slides.length) return;
-
-  let cur = 0;
-  slides[cur].classList.add('active');
-
-  setInterval(() => {
-    slides[cur].classList.remove('active');
-    cur = (cur + 1) % slides.length;
-    slides[cur].classList.add('active');
-  }, 3000);
-})();
-
 /* ── Hero video slideshow ── */
 (function () {
   const videos = document.querySelectorAll('#hero-video-bg .bg-video');
@@ -21,47 +6,86 @@
   let current = 0;
 
   videos.forEach(v => {
-    v.addEventListener('canplay', () => { v.playbackRate = 0.5; });
-    v.addEventListener('play',    () => { v.playbackRate = 0.5; });
-    v.addEventListener('playing', () => { v.playbackRate = 0.5; });
+    v.addEventListener('canplay',  () => { v.playbackRate = 0.5; });
+    v.addEventListener('play',     () => { v.playbackRate = 0.5; });
+    v.addEventListener('playing',  () => { v.playbackRate = 0.5; });
   });
 
   function playVideo(idx) {
     videos.forEach(v => { v.classList.remove('active'); v.pause(); });
     videos[idx].currentTime = 0;
     videos[idx].playbackRate = 0.5;
-    videos[idx].play().then(() => {
-      videos[idx].playbackRate = 0.5;
-    }).catch(() => {});
+    videos[idx].play().then(() => { videos[idx].playbackRate = 0.5; }).catch(() => {});
     videos[idx].classList.add('active');
   }
 
   playVideo(current);
-
-  setInterval(() => {
-    current = (current + 1) % videos.length;
-    playVideo(current);
-  }, 5000);
+  setInterval(() => { current = (current + 1) % videos.length; playVideo(current); }, 5000);
 })();
 
+/* ── Header: transparent → solid on scroll ── */
+(function () {
+  const header = document.getElementById('site-header');
+  if (!header) return;
 
-/* ── Scroll fade-in ── */
-const observer = new IntersectionObserver((entries) => {
+  function update() {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+/* ── Hero scroll indicator: fade out when user scrolls ── */
+(function () {
+  const indicator = document.querySelector('.hero-scroll');
+  if (!indicator) return;
+
+  window.addEventListener('scroll', () => {
+    indicator.style.opacity = window.scrollY > 80 ? '0' : '';
+  }, { passive: true });
+})();
+
+/* ── Scroll fade-in (.fade-in → .visible) ── */
+const fadeObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+      fadeObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.1 });
 
 document.querySelectorAll('.fade-in').forEach((el, i) => {
-  el.style.transitionDelay = (i % 4) * 0.1 + 's';
-  observer.observe(el);
+  el.style.transitionDelay = (i % 3) * 0.12 + 's';
+  fadeObserver.observe(el);
 });
 
+/* ── Per-section image slideshow ── */
+document.querySelectorAll('.s-fs').forEach(section => {
+  const slides = section.querySelectorAll('.fs-slide');
+  if (slides.length <= 1) return;
+
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 5000);
+});
+
+/* ── Fullscreen sections: zoom-in on enter ── */
+const fsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.s-fs').forEach(el => fsObserver.observe(el));
+
 /* ── Mobile nav ── */
-const burger  = document.getElementById('nav-burger');
+const burger    = document.getElementById('nav-burger');
 const headerNav = document.getElementById('header-nav');
 
 if (burger && headerNav) {
@@ -121,102 +145,3 @@ if (langBtn) {
 }
 
 if (currentLang === 'en') applyLang('en');
-
-/* ── Waiting list form ── */
-const form       = document.getElementById('wl-form');
-const formBody   = document.getElementById('wl-form-body');
-const formSuccess = document.getElementById('form-success');
-const formFail   = document.getElementById('form-fail');
-
-if (form) {
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!validateForm()) return;
-
-    const btn = form.querySelector('[type="submit"]');
-    const origText = btn.textContent;
-    btn.textContent = currentLang === 'en' ? 'Submitting…' : '送信中…';
-    btn.disabled = true;
-    formFail.hidden = true;
-
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
-      });
-
-      if (res.ok) {
-        formBody.hidden = true;
-        formSuccess.hidden = false;
-        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else {
-        formFail.hidden = false;
-        btn.textContent = origText;
-        btn.disabled = false;
-      }
-    } catch {
-      formFail.hidden = false;
-      btn.textContent = origText;
-      btn.disabled = false;
-    }
-  });
-}
-
-function validateForm() {
-  let valid = true;
-
-  const name = document.getElementById('f-name');
-  const errName = document.getElementById('err-name');
-  if (name && name.value.trim() === '') {
-    showErr(name, errName);
-    valid = false;
-  } else {
-    hideErr(name, errName);
-  }
-
-  const email = document.getElementById('f-email');
-  const errEmail = document.getElementById('err-email');
-  if (email && !isValidEmail(email.value.trim())) {
-    showErr(email, errEmail);
-    valid = false;
-  } else {
-    hideErr(email, errEmail);
-  }
-
-  const country = document.getElementById('f-country');
-  const errCountry = document.getElementById('err-country');
-  if (country && country.value === '') {
-    showErr(country, errCountry);
-    valid = false;
-  } else {
-    hideErr(country, errCountry);
-  }
-
-  return valid;
-}
-
-function showErr(input, errEl) {
-  input.closest('.form-field').classList.add('has-error');
-  if (errEl) errEl.hidden = false;
-}
-
-function hideErr(input, errEl) {
-  if (input) input.closest('.form-field').classList.remove('has-error');
-  if (errEl) errEl.hidden = true;
-}
-
-function isValidEmail(v) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-}
-
-/* Clear error on input */
-document.querySelectorAll('.form-input').forEach(input => {
-  input.addEventListener('input', () => {
-    const field = input.closest('.form-field');
-    if (field) field.classList.remove('has-error');
-    const errId = input.id.replace('f-', 'err-');
-    const errEl = document.getElementById(errId);
-    if (errEl) errEl.hidden = true;
-  });
-});
