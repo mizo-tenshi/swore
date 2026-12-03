@@ -694,24 +694,29 @@ img { display: block; max-width: 100%; }
 .gallery-track {
   display: flex;
   align-items: center;
+  gap: 4vw;
   will-change: transform;
 }
 
 .gallery-slide {
-  min-width: 100vw;
-  height: 100%;
+  flex-shrink: 0;
+  width: 76vw;
+  height: 72vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 12vw;
+  will-change: opacity, filter, transform;
 }
 
 .gallery-slide img {
-  max-height: 80vh;
+  max-height: 100%;
   max-width: 100%;
   width: auto;
+  height: auto;
   object-fit: contain;
   display: block;
+  pointer-events: none;
+  user-select: none;
 }
 
 .gallery-nav {

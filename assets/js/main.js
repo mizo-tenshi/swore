@@ -104,37 +104,72 @@ if (burger && headerNav) {
   });
 }
 
-/* ── Gallery: scroll-driven horizontal slide ── */
+/* ── Gallery: scroll-driven horizontal slide (lerp + per-slide blur/opacity) ── */
 (function () {
-  const outer = document.querySelector('.gallery-outer');
-  const track = document.querySelector('.gallery-track');
-  const fill  = document.querySelector('.gallery-progress-fill');
+  const outer     = document.querySelector('.gallery-outer');
+  const track     = document.querySelector('.gallery-track');
+  const fill      = document.querySelector('.gallery-progress-fill');
   const currentEl = document.querySelector('.gallery-current');
   const totalEl   = document.querySelector('.gallery-total');
   if (!outer || !track) return;
 
-  const slides = track.querySelectorAll('.gallery-slide');
+  const slides = Array.from(track.querySelectorAll('.gallery-slide'));
   const count  = slides.length;
   if (totalEl) totalEl.textContent = String(count).padStart(2, '0');
 
+  let targetProg = 0;
+  let prog       = 0;
+  let slideW, gap, step, initOffset;
+
+  function calcSizes() {
+    const vw = window.innerWidth;
+    slideW     = vw * 0.76;
+    gap        = vw * 0.04;
+    step       = slideW + gap;
+    initOffset = (vw - slideW) / 2;
+  }
+  calcSizes();
+
   function setHeight() {
-    outer.style.height = (count + 0.5) * window.innerHeight + 'px';
+    outer.style.height = (count + 0.6) * window.innerHeight + 'px';
   }
   setHeight();
-  window.addEventListener('resize', setHeight);
 
-  function update() {
+  window.addEventListener('resize', () => { calcSizes(); setHeight(); });
+
+  function onScroll() {
     const rect     = outer.getBoundingClientRect();
     const scrolled = -rect.top;
     const scrollable = outer.offsetHeight - window.innerHeight;
-    const progress = Math.max(0, Math.min(1, scrolled / scrollable));
-    track.style.transform = `translateX(${-progress * (count - 1) * 100}vw)`;
-    if (fill) fill.style.transform = `scaleX(${progress})`;
-    const idx = Math.min(count - 1, Math.round(progress * (count - 1)));
-    if (currentEl) currentEl.textContent = String(idx + 1).padStart(2, '0');
+    targetProg = Math.max(0, Math.min(1, scrolled / scrollable));
   }
-  window.addEventListener('scroll', update, { passive: true });
-  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  function animate() {
+    prog += (targetProg - prog) * 0.08;
+
+    track.style.transform = `translateX(${initOffset - prog * (count - 1) * step}px)`;
+
+    const sp = prog * (count - 1);
+    slides.forEach((slide, i) => {
+      const dist    = Math.abs(i - sp);
+      const clamped = Math.min(1, dist);
+      const opacity = 1 - clamped * 0.76;
+      const blur    = clamped * 8;
+      const scale   = 1 - clamped * 0.07;
+      slide.style.opacity   = opacity.toFixed(3);
+      slide.style.filter    = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
+      slide.style.transform = `scale(${scale.toFixed(4)})`;
+    });
+
+    if (fill) fill.style.transform = `scaleX(${prog.toFixed(4)})`;
+    const idx = Math.min(count - 1, Math.round(sp));
+    if (currentEl) currentEl.textContent = String(idx + 1).padStart(2, '0');
+
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
 })();
 
 /* ── Voices: scroll-driven horizontal slide ── */
