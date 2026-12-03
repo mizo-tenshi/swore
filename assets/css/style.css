@@ -667,6 +667,98 @@ img { display: block; max-width: 100%; }
 .leftover-pct--faint { color: var(--sub); }
 
 /* ===================================================
+   PRODUCT GALLERY — scroll-driven horizontal slide
+=================================================== */
+.s-gallery { position: relative; }
+
+.gallery-outer { /* height set by JS */ }
+
+.gallery-sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.gallery-track-wrap {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.gallery-track {
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+
+.gallery-slide {
+  min-width: 100vw;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 12vw;
+}
+
+.gallery-slide img {
+  max-height: 80vh;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.gallery-nav {
+  padding: 16px max(48px, 10vw) 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.gallery-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-family: var(--serif-en);
+  flex-shrink: 0;
+}
+
+.gallery-current {
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.gallery-sep,
+.gallery-total {
+  font-size: 11px;
+  color: var(--sub);
+  letter-spacing: 0.08em;
+}
+
+.gallery-progress-track {
+  flex: 1;
+  height: 1px;
+  background: rgba(237,235,230,0.1);
+  overflow: hidden;
+}
+
+.gallery-progress-fill {
+  height: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ===================================================
    CUSTOMER VOICES — scroll-driven horizontal slide
 =================================================== */
 .s-voices {
