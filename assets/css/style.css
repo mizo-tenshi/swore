@@ -465,7 +465,7 @@ img { display: block; max-width: 100%; }
 
 .fs-body p {
   font-family: var(--serif-ja);
-  font-size: 14px;
+  font-size: 28px;
   letter-spacing: 0.08em;
   line-height: 2.5;
   color: rgba(237,235,230,0.58);
@@ -1134,7 +1134,7 @@ img { display: block; max-width: 100%; }
   .fs-content { padding: 0 32px 80px; max-width: 100%; }
   .fs-title { font-size: clamp(32px, 9vw, 56px); letter-spacing: 0.14em; }
   .fs-body { max-width: 100%; }
-  .fs-body p { font-size: 13px; line-height: 2.3; }
+  .fs-body p { font-size: 26px; line-height: 2.3; }
   .fs-next { right: 32px; bottom: 32px; font-size: 9px; }
   .fs-next::after { width: 36px; }
 
