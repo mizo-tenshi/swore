@@ -155,9 +155,9 @@ if (burger && headerNav) {
     slides.forEach((slide, i) => {
       const dist    = Math.abs(i - sp);
       const clamped = Math.min(1, dist);
-      const opacity = 1 - clamped * 0.76;
-      const blur    = clamped * 8;
-      const scale   = 1 - clamped * 0.07;
+      const opacity = 1 - clamped * 0.70;
+      const blur    = clamped * 24;
+      const scale   = 1 - clamped * 0.30;
       slide.style.opacity   = opacity.toFixed(3);
       slide.style.filter    = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
       slide.style.transform = `scale(${scale.toFixed(4)})`;
