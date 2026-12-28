@@ -30,19 +30,20 @@
     }
     .concept-heading {
       font-family: var(--serif-ja);
-      font-size: clamp(28px, 4vw, 48px);
+      font-size: clamp(22px, 3vw, 32px);
       font-weight: 400;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.06em;
       line-height: 1.8;
       color: var(--ink);
       margin-bottom: 64px;
+      white-space: nowrap;
     }
     .concept-body {
       font-family: var(--serif-ja);
       font-size: 16px;
       letter-spacing: 0.08em;
       line-height: 2.8;
-      color: var(--sub);
+      color: var(--ink);
     }
     .concept-body p {
       margin-bottom: 2em;
@@ -52,6 +53,7 @@
     }
     @media (max-width: 768px) {
       .concept-wrap { padding: 140px 32px 100px; }
+      .concept-heading { white-space: normal; font-size: clamp(20px, 5vw, 28px); }
       .concept-body { font-size: 14px; }
     }
   </style>
