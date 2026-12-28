@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>愛用者の声 — SWOЯE</title>
+  <meta name="description" content="SWOЯEを愛用されている方々からの声。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Shippori+Mincho:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=41">
+  <style>
+    .voices-page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 160px 48px 140px;
+    }
+    .voices-page-eyebrow {
+      display: block;
+      font-family: var(--serif-en);
+      font-size: 10px;
+      letter-spacing: 0.56em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 48px;
+    }
+    .voices-page-heading {
+      font-family: var(--serif-ja);
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      line-height: 1.8;
+      color: var(--ink);
+      margin-bottom: 80px;
+    }
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 48px;
+    }
+    .voice-card-item {
+      border-top: 1px solid var(--gold-lt);
+      padding-top: 40px;
+    }
+    .voice-quote {
+      font-family: var(--serif-ja);
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      line-height: 2.6;
+      color: var(--sub);
+      margin-bottom: 32px;
+    }
+    .voice-attr {
+      font-family: var(--serif-en);
+      font-size: 10px;
+      letter-spacing: 0.44em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .voice-attr-name {
+      display: block;
+      font-family: var(--serif-ja);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: rgba(237,235,230,0.6);
+      margin-top: 6px;
+    }
+    @media (max-width: 768px) {
+      .voices-page-wrap { padding: 140px 32px 100px; }
+      .voices-grid { grid-template-columns: 1fr; gap: 40px; }
+      .voice-quote { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header id="site-header">
+  <div class="header-inner">
+    <a class="header-logo" href="index.html" aria-label="SWOЯE — トップへ">
+      <img src="assets/images/logo-hero.png" alt="SWOЯE(SWORE)" width="52" height="52">
+    </a>
+    <nav class="header-nav" id="header-nav" aria-label="メインナビゲーション">
+      <a href="index.html#tsuriami" data-en="CRAFT">CRAFT</a>
+      <a href="story.html" data-en="OUR STORY">創業の想い</a>
+      <a href="concept.html" data-en="CONCEPT">ブランドコンセプト</a>
+      <a href="voices.html" data-en="VOICES">愛用者の声</a>
+      <a href="https://sworeofficial.com" target="_blank" rel="noopener noreferrer" data-en="SHOP">SHOP</a>
+      <a href="https://www.instagram.com/swore_official" target="_blank" rel="noopener noreferrer" data-en="INSTAGRAM">INSTAGRAM</a>
+      <a href="#" target="_blank" rel="noopener noreferrer" data-en="YOUTUBE" id="nav-youtube">YOUTUBE</a>
+    </nav>
+    <div class="header-right">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="言語切替 / Switch Language">
+        <span class="lang-opt active" id="opt-ja">JP</span>
+        <span class="lang-sep">·</span>
+        <span class="lang-opt" id="opt-en">EN</span>
+      </button>
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="メニューを開く" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== MAIN ==================== -->
+<main>
+  <div class="voices-page-wrap">
+    <span class="voices-page-eyebrow">Voices</span>
+    <h1 class="voices-page-heading" data-en="Words from Those Who Wear SWOЯE.">愛用者の声</h1>
+
+    <div class="voices-grid">
+      <!-- 声 01 -->
+      <article class="voice-card-item">
+        <p class="voice-quote" data-en=""></p>
+        <footer>
+          <span class="voice-attr" data-en=""></span>
+          <span class="voice-attr-name" data-en=""></span>
+        </footer>
+      </article>
+
+      <!-- 声 02 -->
+      <article class="voice-card-item">
+        <p class="voice-quote" data-en=""></p>
+        <footer>
+          <span class="voice-attr" data-en=""></span>
+          <span class="voice-attr-name" data-en=""></span>
+        </footer>
+      </article>
+
+      <!-- 声 03 -->
+      <article class="voice-card-item">
+        <p class="voice-quote" data-en=""></p>
+        <footer>
+          <span class="voice-attr" data-en=""></span>
+          <span class="voice-attr-name" data-en=""></span>
+        </footer>
+      </article>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <a href="index.html" class="footer-logo-link" aria-label="SWOЯE — トップへ">
+      <img src="assets/images/logo-hero.png" alt="SWOЯE(SWORE)" width="56" height="56" loading="lazy">
+    </a>
+    <nav class="footer-nav" aria-label="フッターナビゲーション"></nav>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/swore_official" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg class="icon-instagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+    </div>
+    <div class="footer-legal">
+      <a href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
+      <span class="footer-sep">|</span>
+      <a href="tokushoho.html" data-en="Specified Commercial Transactions Act">特定商取引法に基づく表記</a>
+      <span class="footer-sep">|</span>
+      <a href="mailto:info@swore.jp">info@swore.jp</a>
+    </div>
+    <p class="footer-copy"><small class="footer-reading">SWORE(スウォア)</small>© 2026 SWO&#1071;E. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=35"></script>
+</body>
+</html>
