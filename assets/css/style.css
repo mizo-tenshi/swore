@@ -82,15 +82,15 @@ img { display: block; max-width: 100%; }
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 28px;
   margin-left: auto;
 }
 
 .header-nav a {
   font-family: var(--serif-en);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.44em;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
   color: rgba(237,235,230,0.5);
   transition: color var(--transition);
@@ -1117,7 +1117,7 @@ img { display: block; max-width: 100%; }
     opacity: 1;
     pointer-events: auto;
   }
-  .header-nav a { font-size: 12px; letter-spacing: 0.44em; color: var(--ink); }
+  .header-nav a { font-size: 14px; letter-spacing: 0.28em; color: var(--ink); }
 
   .nav-burger { display: flex; }
 
